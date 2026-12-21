@@ -1,0 +1,40 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="24" fill="#4B2E24"/>
+
+  <!-- Steam -->
+  <g fill="none" stroke="#E8C9A0"
+     stroke-width="3.5" stroke-linecap="round">
+    <path d="M37 30 C29 22 42 18 36 10"/>
+    <path d="M50 27 C43 19 56 15 50 8"/>
+    <path d="M63 30 C56 22 69 18 63 10"/>
+  </g>
+
+  <!-- Coffee cup -->
+  <path d="M20 39 H72 V62
+           C72 75 63 83 50 83
+           H42 C29 83 20 75 20 62 Z"
+        fill="#F4E5D0"/>
+
+  <!-- Handle -->
+  <path d="M72 45 H78
+           C92 45 92 68 78 68
+           H70"
+        fill="none" stroke="#F4E5D0"
+        stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Coffee surface -->
+  <path d="M21 43 Q46 49 71 43"
+        fill="none" stroke="#B77B4C"
+        stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Cup decoration -->
+  <path d="M39 60 Q46 54 53 60 Q46 66 39 60"
+        fill="none" stroke="#A66B43"
+        stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Saucer -->
+  <path d="M16 88 Q48 96 83 88"
+        fill="none" stroke="#D9AD7C"
+        stroke-width="4" stroke-linecap="round"/>
+</svg>
