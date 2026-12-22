@@ -13,24 +13,55 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors({
-  origin: (origin, callback) => {
-    const allowedOrigins = (process.env.CLIENT_URL ||
-      "http://localhost:5173,http://127.0.0.1:5173,https://coozycups.vercel.app")
-      .split(",")
-      .map((url) => url.trim())
-      .filter(Boolean);
+// app.use(cors({
+//   origin: (origin, callback) => {
+//     const allowedOrigins = (process.env.CLIENT_URL ||
+//       "http://localhost:5173,http://127.0.0.1:5173,https://coozycups.vercel.app")
+//       .split(",")
+//       .map((url) => url.trim())
+//       .filter(Boolean);
 
+//     if (!origin || allowedOrigins.includes(origin)) {
+//       callback(null, true);
+//       return;
+//     }
+
+//     callback(null, false);
+//   },
+//   methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+//   allowedHeaders: ["Content-Type", "Authorization"]
+// }));
+
+
+
+
+const allowedOrigins = [
+  "http://localhost:3000",
+  "http://localhost:5173",
+  "https://coozycups.vercel.app"
+];
+
+const corsOptions = {
+  origin: function (origin, callback) {
     if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-      return;
+      return callback(null, true);
     }
 
-    callback(null, false);
+    console.error("CORS blocked origin:", origin);
+    return callback(null, false);
   },
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
-  allowedHeaders: ["Content-Type", "Authorization"]
-}));
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true,
+  optionsSuccessStatus: 204
+};
+
+// IMPORTANT: Register CORS before all API routes
+app.use(cors(corsOptions));
+
+
+
+
 
 app.use(express.json({ limit: "10kb" }));
 app.use(express.urlencoded({ extended: true }));
