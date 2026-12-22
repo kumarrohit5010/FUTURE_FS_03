@@ -13,33 +13,11 @@ dotenv.config();
 
 const app = express();
 
-// app.use(cors({
-//   origin: (origin, callback) => {
-//     const allowedOrigins = (process.env.CLIENT_URL ||
-//       "http://localhost:5173,http://127.0.0.1:5173,https://coozycups.vercel.app")
-//       .split(",")
-//       .map((url) => url.trim())
-//       .filter(Boolean);
-
-//     if (!origin || allowedOrigins.includes(origin)) {
-//       callback(null, true);
-//       return;
-//     }
-
-//     callback(null, false);
-//   },
-//   methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
-//   allowedHeaders: ["Content-Type", "Authorization"]
-// }));
-
-
-
-
-const allowedOrigins = [
-  "http://localhost:3000",
-  "http://localhost:5173",
-  "https://coozycups.vercel.app"
-];
+const allowedOrigins = (process.env.CLIENT_URL ||
+  "http://localhost:5173,http://127.0.0.1:5173,https://coozycups.vercel.app")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
 const corsOptions = {
   origin: function (origin, callback) {
@@ -52,11 +30,9 @@ const corsOptions = {
   },
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
-  credentials: true,
   optionsSuccessStatus: 204
 };
 
-// IMPORTANT: Register CORS before all API routes
 app.use(cors(corsOptions));
 
 
