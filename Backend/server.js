@@ -14,7 +14,20 @@ dotenv.config();
 const app = express();
 
 app.use(cors({
-  origin: process.env.CLIENT_URL?.split(",") || "http://localhost:5173",
+  origin: (origin, callback) => {
+    const allowedOrigins = (process.env.CLIENT_URL ||
+      "http://localhost:5173,http://127.0.0.1:5173")
+      .split(",")
+      .map((url) => url.trim())
+      .filter(Boolean);
+
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+      return;
+    }
+
+    callback(new Error("Origin not allowed by CORS"));
+  },
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
   allowedHeaders: ["Content-Type", "Authorization"]
 }));
