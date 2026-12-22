@@ -16,7 +16,7 @@ const app = express();
 app.use(cors({
   origin: (origin, callback) => {
     const allowedOrigins = (process.env.CLIENT_URL ||
-      "http://localhost:5173,http://127.0.0.1:5173")
+      "http://localhost:5173,http://127.0.0.1:5173,https://coozycups.vercel.app")
       .split(",")
       .map((url) => url.trim())
       .filter(Boolean);
@@ -26,7 +26,7 @@ app.use(cors({
       return;
     }
 
-    callback(new Error("Origin not allowed by CORS"));
+    callback(null, false);
   },
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
   allowedHeaders: ["Content-Type", "Authorization"]
