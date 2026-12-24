@@ -2,6 +2,10 @@
 
 Cozy Cup is a café website with a React frontend and an Express API backed by MongoDB. Visitors can browse the menu, make reservations, and send messages. An admin area provides authenticated management tools for menu items, reservations, and messages.
 
+## Live preview
+
+[View Cozy Cup live](https://coozycups.vercel.app/)
+
 ## Project structure
 
 ```text
@@ -31,7 +35,7 @@ Create `Backend/.env` with the backend configuration:
 ```env
 MONGO_URI=mongodb://127.0.0.1:27017/cozy-cup
 JWT_SECRET=replace-with-a-long-random-secret
-ADMIN_SETUP_KEY=replace-with-a-private-setup-key
+ADMIN_SETUP_KEY=sadhanrohit
 CLIENT_URL=http://localhost:5173
 PORT=8000
 ```
